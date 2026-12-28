@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <title>极速旷野 · Coastline Rush</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="flag" viewBox="0 0 24 24">
+        <path d="M4 22V3h16v12H4M4 7h16M4 11h16M8 3v12m4-12v12m4-12v12" />
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M4 3h4v4H4zm8 0h4v4h-4zM8 7h4v4H8zm8 0h4v4h-4zM4 11h4v4H4zm8 0h4v4h-4z"
+        />
+      </symbol>
+      <symbol id="pad" viewBox="0 0 24 24">
+        <path d="M7 5h10q3 0 4 5l1 7q-1 5-6-1H8q-5 6-6 1l1-7q1-5 4-5Z M6 11h4M8 9v4m7-1h.4m2-2h.4" />
+      </symbol>
+    </svg>
+    <section id="home">
+      <header>
+        <strong><i></i>COASTLINE <em>RUSH</em></strong
+        ><button id="audio" aria-label="切换音效">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9h4l5-4v14l-5-4H3z" />
+            <path id="soundPath" d="m16 10 5 5m0-5-5 5" />
+          </svg>
+        </button>
+      </header>
+      <main>
+        <div class="eyebrow"><span class="checks"></span> OPEN WORLD RACING</div>
+        <h1>极速<span>旷野</span></h1>
+        <p>沿海岸飞驰，或下车探索这片自由天地。</p>
+        <div class="actions">
+          <button class="primary" id="start">开始游戏 <b>❯❯</b></button
+          ><button id="guide">
+            <svg><use href="#pad" /></svg>操作说明
+          </button>
+        </div>
+      </main>
+      <footer>
+        <svg viewBox="0 0 24 24">
+          <path d="M12 22S4 14 4 9a8 8 0 1 1 16 0q0 5-8 13Z" />
+          <circle cx="12" cy="9" r="2.5" /></svg
+        >晴湾海岸 <span> / &nbsp; SUNNY BAY</span>
+      </footer>
+    </section>
+    <section id="hud" hidden>
+      <div class="stats glass">
+        <span id="time"></span><span id="score"></span><span id="count"></span>
+      </div>
+      <div id="mission" class="glass"></div>
+      <div id="tools">
+        <button data-action="reset" aria-label="重置位置">↻</button
+        ><button id="pause" aria-label="暂停">Ⅱ</button>
+      </div>
+      <canvas id="map" width="320" height="320"></canvas>
+      <div id="speed"></div>
+      <div id="tip"></div>
+      <div id="touch">
+        <div id="stick"><div></div></div>
+        <button data-action="enter" id="switch">下车</button
+        ><button data-action="jump" id="jump">手刹</button
+        ><button data-action="boost" class="primary" id="boost">加速</button>
+      </div>
+    </section>
+    <section id="modal" hidden>
+      <article>
+        <div class="eyebrow"><span class="checks"></span> COASTLINE RUSH</div>
+        <h2 id="title"></h2>
+        <div id="summary"></div>
+        <div id="instructions">
+          <p>穿过青色拱门开始计时赛，依次通过全部检查点。也可以自由探索，拾取金币，每枚 100 分。</p>
+          <dl>
+            <dt>驾驶 / 步行转向</dt>
+            <dd>W A S D 或方向键</dd>
+            <dt>加速 / 奔跑</dt>
+            <dd>Shift</dd>
+            <dt>手刹漂移 / 跳跃</dt>
+            <dd>空格</dd>
+            <dt>下车 / 靠近上车</dt>
+            <dd>E</dd>
+            <dt>回到公路 / 暂停</dt>
+            <dd>R / Esc</dd>
+          </dl>
+          <p>手机：左侧摇杆控制前进、后退与转向，右侧按键执行动作。小地图上方为北，蓝点为停车位置。</p>
+        </div>
+        <div class="actions">
+          <button class="primary" id="resume">继续游戏</button><button id="restart">重新开始</button
+          ><button id="help">操作说明</button><button id="menu">主菜单</button>
+        </div>
+      </article>
+    </section>
+    <div id="error" hidden>
+      无法启动 3D 画面，请使用支持 WebGL 的浏览器并开启硬件加速，确认游戏文件完整后刷新。
+    </div>
+    <script src="vendor/three.min.js"></script>
+    <script src="world.js"></script>
+    <script src="models.js"></script>
+    <script src="controls.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
